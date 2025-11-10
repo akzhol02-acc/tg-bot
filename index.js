@@ -5,6 +5,7 @@ const cron = require("node-cron");
 
 const TG_TOKEN = process.env.TG_TOKEN;
 // const DATABASE_URL = process.env.DATABASE_URL;
+const get = 0;
 DATABASE_URL = process.env.DATABASE_URL_LOCAL;
 const ADMIN_ID = process.env.ADMIN_ID;
 
