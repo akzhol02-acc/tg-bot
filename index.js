@@ -3,11 +3,11 @@ const TelegramBot = require("node-telegram-bot-api");
 const { Pool } = require("pg");
 const cron = require("node-cron");
 
-const TG_TOKEN = process.env.TG_TOKEN;
+const TG_TOKEN = "8427622065:AAHCEo8aI424Wtozt4fZ3OKANiwxdEl0yiM";
 // const DATABASE_URL = process.env.DATABASE_URL;
 const get = 0;
 DATABASE_URL = process.env.DATABASE_URL_LOCAL;
-const ADMIN_ID = process.env.ADMIN_ID;
+const ADMIN_ID = 1140495322;
 
 const {
   commands,
@@ -40,48 +40,48 @@ bot.onText(/\/start/, (msg) => {
   );
 });
 
-bot.on("contact", async (msg) => {
-  const { chat, contact } = msg;
-  try {
-    await pool.query(
-      "INSERT INTO user_list(chatid, firstname, phone, day) VALUES($1, $2, $3, 1) ON CONFLICT(chatid) DO NOTHING",
-      [chat.id, contact.first_name, contact.phone_number],
-    );
-    bot.sendMessage(
-      chat.id,
-      ` Здравствуйте! ${contact.first_name}. \n\n ${firstMessage}`,
-      { parse_mode: "Markdown" },
-      {
-        reply_markup: { remove_keyboard: true },
-      },
-    );
-    bot.sendMessage(
-      chat.id,
-      "Клиентоориентированность ❤️\nКлиенты — в центре всего, что мы делаем! Мы внимательно изучаем их потребности и предлагаем лучшие решения, чтобы каждый шаг был полон заботы и поддержки.                                       ",
-      {
-        reply_markup: {
-          inline_keyboard: [
-            [
-              {
-                text: "📲 Получить консультацию",
-                url: "https://wa.me/77064295050",
-              },
-            ],
-            [
-              {
-                text: "📊 Рассчитать ипотеку",
-                url: "https://wa.me/77064295050",
-              },
-            ],
-          ],
-        },
-      },
-    );
-  } catch (err) {
-    console.error("Ошибка при сохранении контакта:", err);
-    bot.sendMessage(chat.id, "Ошибка регистрации, попробуйте позже.");
-  }
-});
+// bot.on("contact", async (msg) => {
+//   const { chat, contact } = msg;
+//   try {
+//     await pool.query(
+//       "INSERT INTO user_list(chatid, firstname, phone, day) VALUES($1, $2, $3, 1) ON CONFLICT(chatid) DO NOTHING",
+//       [chat.id, contact.first_name, contact.phone_number],
+//     );
+//     bot.sendMessage(
+//       chat.id,
+//       ` Здравствуйте! ${contact.first_name}. \n\n ${firstMessage}`,
+//       { parse_mode: "Markdown" },
+//       {
+//         reply_markup: { remove_keyboard: true },
+//       },
+//     );
+//     bot.sendMessage(
+//       chat.id,
+//       "Клиентоориентированность ❤️\nКлиенты — в центре всего, что мы делаем! Мы внимательно изучаем их потребности и предлагаем лучшие решения, чтобы каждый шаг был полон заботы и поддержки.                                       ",
+//       {
+//         reply_markup: {
+//           inline_keyboard: [
+//             [
+//               {
+//                 text: "📲 Получить консультацию",
+//                 url: "https://wa.me/77064295050",
+//               },
+//             ],
+//             [
+//               {
+//                 text: "📊 Рассчитать ипотеку",
+//                 url: "https://wa.me/77064295050",
+//               },
+//             ],
+//           ],
+//         },
+//       },
+//     );
+//   } catch (err) {
+//     console.error("Ошибка при сохранении контакта:", err);
+//     bot.sendMessage(chat.id, "Ошибка регистрации, попробуйте позже.");
+//   }
+// });
 
 function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
